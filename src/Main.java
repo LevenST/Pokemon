@@ -309,5 +309,26 @@ public class Main {
         System.out.println("At hatch cycles, shouldHatch(): " + egg.shouldHatch());
         System.out.println("At hatch cycles status: " + egg.getHatchStatusText());
 
+        // Test explicit constructor
+        System.out.println("\nTesting explicit constructor:");
+        PokemonEgg explicitEgg = new PokemonEgg(
+            eggSpecies, 
+            Gender.FEMALE, 
+            Abilities.BLAZE, 
+            Nature.BOLD, 
+            true, 
+            new Stats(31,31,31,31,31,31), 
+            new MovesetMove[0], 
+            "Great Ball", 
+            father, 
+            mother, 
+            50, 
+            "normal"
+        );
+        System.out.println(explicitEgg);
+        System.out.println("Gender: " + explicitEgg.gender);
+        System.out.println("Shiny: " + explicitEgg.isShiny);
+        System.out.println("Ball: " + explicitEgg.ball);
+        System.out.println("Ability: " + explicitEgg.ability);
     }
 }
