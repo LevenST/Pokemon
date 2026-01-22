@@ -1,0 +1,45 @@
+Name,Type,Base Damage,Accuracy,PP,Category,Effect(s),Description,Gen
+Pound,Normal,40,100,40,PHYSICAL,,Slaps the foe.,1
+Ember,Fire,40,100,35,SPECIAL,BURN: 10,,1
+Recover,Normal,0,0,10,STATUS,HEAL_HALF: 100,,1
+Swift,Normal,60,0,20,SPECIAL,,,1
+Confuse Ray,Ghost,0,75,10,STATUS,CONFUSE: 100,,1
+Bite,Dark,60,100,30,PHYSICAL,FLINCH: 30,,1
+Ancient Power,Rock,60,100,5,SPECIAL,ALL_STATS_UP: 10,,2
+Hyper Beam,Normal,150,100,5,SPECIAL,ATTACK_THEN_REST: 100,,1
+Flare Blitz,Fire,130,100,5,PHYSICAL,RECOIL: 100; BURN: 10,,5
+Toxic,Poison,0,90,10,STATUS,TOXIC: 100,,1
+Hydro Pump,Water,110,80,5,SPECIAL,,,1
+Tackle,Normal,40,100,35,PHYSICAL,,A physical attack in which the user charges and slams into the target with its whole body.,1
+Growl,Normal,,100,40,STATUS,STAT_DOWN_FOE: 100,The user growls in an endearing way making the opposing team less wary. The foes' Attack stats are lowered.,1
+Leech Seed,Grass,,90,10,STATUS,LEECH_SEED: 100,A seed is planted on the target. It steals HP from the target every turn.,1
+Vine Whip,Grass,45,100,25,PHYSICAL,,The target is struck with slender whiplike vines to inflict damage.,1
+Poison Powder,Poison,,75,35,STATUS,POISON: 100,The user scatters a cloud of poisonous dust that poisons the target.,1
+Sleep Powder,Grass,,75,15,STATUS,SLEEP: 100,The user scatters a big cloud of sleep-inducing dust around the target.,1
+Take Down,Normal,90,85,20,PHYSICAL,RECOIL: 100,A reckless full-body charge attack for slamming into the target. It also damages the user a little.,1
+Razor Leaf,Grass,55,95,25,PHYSICAL,,Sharp-edged leaves are launched to slash at the opposing Pokémon. Critical hits land more easily.,1
+Sweet Scent,Normal,,100,20,STATUS,STAT_DOWN_FOE: 100,A sweet scent that lowers the evasiveness of opposing Pokémon.,2
+Growth,Normal,,,20,STATUS,STAT_UP_SELF: 100,The user's body grows all at once raising the Special Attack stat.,1
+Double-Edge,Normal,120,100,15,PHYSICAL,RECOIL: 100,A reckless life-risking tackle in which the user rushes the target. This also damages the user a little.,1
+Worry Seed,Grass,,100,10,STATUS,,A seed that causes worry is planted on the target. It prevents sleep by making its Ability Insomnia.,4
+Synthesis,Grass,,,5,STATUS,HEAL_HALF: 100,The user restores its own HP. The amount of HP regained varies with the weather.,2
+Seed Bomb,Grass,80,100,15,PHYSICAL,,The user slams a barrage of hard-shelled seeds down on the target from above.,4
+Psychic,Psychic,90,100,10,SPECIAL,STAT_DOWN_FOE: 10,The target is hit by a strong telekinetic force. This may also lower the target's Sp. Def stat.,1
+Speed Swap,Psychic,,,10,STATUS,SWAP_STATS: 100,The user exchanges Speed stats with the target.,7
+Tail Whip,Normal,,100,30,STATUS,STAT_DOWN_FOE: 100,The user wags its tail cutely making opposing Pokémon less wary and lowering their Defense stats.,1
+Thunder Shock,Electric,40,100,30,SPECIAL,PARALYZE: 10,A jolt of electricity crashes down on the target to inflict damage. This may also leave the target with paralysis.,1
+Play Nice,Normal,,,20,STATUS,STAT_DOWN_FOE: 100,The user and the target become friends and the target loses its will to fight. This lowers the target's Attack stat.,6
+Quick Attack,Normal,40,100,30,PHYSICAL,PRIORITY: 100,The user lunges at the target at a speed that makes it almost invisible. This move always goes first.,1
+Electro Ball,Electric,,100,10,SPECIAL,,The user hurls an electric orb at the target. The faster the user is than the target the greater the move's power.,5
+Thunder Wave,Electric,,90,20,STATUS,PARALYZE: 100,The user launches a weak jolt of electricity that paralyzes the target.,1
+Feint,Normal,30,100,10,PHYSICAL,,An attack that hits a target using a move such as Protect or Detect. This also lifts the effects of those moves.,4
+Double Team,Normal,,,15,STATUS,STAT_UP_SELF: 100,By moving rapidly the user makes illusory copies of itself to raise its evasiveness.,1
+Spark,Electric,65,100,20,PHYSICAL,PARALYZE: 30,The user throws an electrically charged tackle at the target. This may also leave the target with paralysis.,2
+Nuzzle,Electric,20,100,20,PHYSICAL,PARALYZE: 100,The user attacks by nuzzling its electrified cheeks against the target. This also leaves the target with paralysis.,6
+Discharge,Electric,80,100,15,SPECIAL,PARALYZE: 30,The user strikes everything around it by letting loose a flare of electricity. This may also cause paralysis.,4
+Slam,Normal,80,75,20,PHYSICAL,,The target is slammed with a long tail vines or the like to inflict damage.,1
+Thunderbolt,Electric,90,100,15,SPECIAL,PARALYZE: 10,A strong electric blast crashes down on the target. This may also leave the target with paralysis.,1
+Agility,Psychic,,,30,STATUS,STAT_UP_SELF: 100,The user relaxes and lightens its body to move faster. This sharply boosts the Speed stat.,1
+Wild Charge,Electric,90,100,15,PHYSICAL,RECOIL: 100,The user shrouds itself in electricity and smashes into its target. This also damages the user a little.,5
+Light Screen,Psychic,,,30,STATUS,LIGHT_SCREEN: 100,A wondrous wall of light is put up to reduce damage from special attacks for five turns.,1
+Thunder,Electric,110,70,10,SPECIAL,PARALYZE: 10; RAIN_NO_MISS: 100,A wicked thunderbolt is dropped on the target to inflict damage. This may also leave the target with paralysis.,1
