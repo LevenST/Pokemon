@@ -282,8 +282,14 @@ public class Main {
 
         // ===== POKEMON EGG TEST / DEMO =====
         System.out.println("\n===== POKEMON EGG DEMO =====");
+        
+        // Test 1: Create egg using constructor with mother and father
+        System.out.println("\n----- Test 1: Constructor with mother and father -----");
         Pokemon mother = new Pokemon(PokemonRepository.getPokemon("Bulbasaur"));
         Pokemon father = new Pokemon(PokemonRepository.getPokemon("Bulbasaur"));
+        
+        System.out.println("Mother: " + mother.name + " (Gender: " + mother.gender + ", Ability: " + mother.ability + ")");
+        System.out.println("Father: " + father.name + " (Gender: " + father.gender + ", Ability: " + father.ability + ")");
 
         // Use a copy of a real species, but override eggCycles so we can demonstrate all message ranges
         PokemonSpecies eggSpecies = new PokemonSpecies(PokemonRepository.getPokemon("Bulbasaur"));
@@ -293,21 +299,89 @@ public class Main {
         System.out.println("\nNew egg created:");
         System.out.println(egg);
 
+        // Test 2: Test hatch status messages at different cycle counts
+        System.out.println("\n----- Test 2: Hatch status messages -----");
+        
         egg.currentCycles = 0;   // remaining 100 (41+)
-        System.out.println("\nRemaining 100 status: " + egg.getHatchStatusText());
+        System.out.println("\nCurrent cycles: " + egg.currentCycles + " / " + egg.eggCycles);
+        System.out.println("Remaining cycles: " + (egg.eggCycles - egg.currentCycles));
+        System.out.println("Status: " + egg.getHatchStatusText());
+        System.out.println("Should hatch? " + egg.shouldHatch());
 
         egg.currentCycles = 60;  // remaining 40 (11-40)
-        System.out.println("Remaining 40 status: " + egg.getHatchStatusText());
+        System.out.println("\nCurrent cycles: " + egg.currentCycles + " / " + egg.eggCycles);
+        System.out.println("Remaining cycles: " + (egg.eggCycles - egg.currentCycles));
+        System.out.println("Status: " + egg.getHatchStatusText());
+        System.out.println("Should hatch? " + egg.shouldHatch());
 
         egg.currentCycles = 90;  // remaining 10 (6-10)
-        System.out.println("Remaining 10 status: " + egg.getHatchStatusText());
+        System.out.println("\nCurrent cycles: " + egg.currentCycles + " / " + egg.eggCycles);
+        System.out.println("Remaining cycles: " + (egg.eggCycles - egg.currentCycles));
+        System.out.println("Status: " + egg.getHatchStatusText());
+        System.out.println("Should hatch? " + egg.shouldHatch());
 
         egg.currentCycles = 95;  // remaining 5 (<=5)
-        System.out.println("Remaining 5 status: " + egg.getHatchStatusText());
+        System.out.println("\nCurrent cycles: " + egg.currentCycles + " / " + egg.eggCycles);
+        System.out.println("Remaining cycles: " + (egg.eggCycles - egg.currentCycles));
+        System.out.println("Status: " + egg.getHatchStatusText());
+        System.out.println("Should hatch? " + egg.shouldHatch());
 
         egg.currentCycles = 100; // should hatch
-        System.out.println("At hatch cycles, shouldHatch(): " + egg.shouldHatch());
-        System.out.println("At hatch cycles status: " + egg.getHatchStatusText());
+        System.out.println("\nCurrent cycles: " + egg.currentCycles + " / " + egg.eggCycles);
+        System.out.println("Remaining cycles: " + (egg.eggCycles - egg.currentCycles));
+        System.out.println("Status: " + egg.getHatchStatusText());
+        System.out.println("Should hatch? " + egg.shouldHatch());
+
+        // Test 3: Create egg using full constructor
+        System.out.println("\n----- Test 3: Constructor with all parameters -----");
+        PokemonSpecies pikachuSpecies = PokemonRepository.getPokemon("Pikachu");
+        Stats customIVs = new Stats(31, 31, 31, 31, 31, 31); // Perfect IVs
+        PokemonEgg customEgg = new PokemonEgg(
+            pikachuSpecies,
+            Gender.FEMALE,
+            Abilities.STATIC,
+            Nature.JOLLY,
+            true, // shiny
+            customIVs,
+            new MovesetMove[0],
+            "Master Ball",
+            mother,
+            father,
+            5, // currentCycles
+            "normal"
+        );
+        
+        System.out.println("\nCustom egg created with specific parameters:");
+        System.out.println(customEgg);
+        System.out.println("\nStatus: " + customEgg.getHatchStatusText());
+        System.out.println("Should hatch? " + customEgg.shouldHatch());
+
+        // Test 4: Simulate egg hatching progression
+        System.out.println("\n----- Test 4: Egg hatching progression -----");
+        PokemonSpecies charmanderSpecies = PokemonRepository.getPokemon("Charmander");
+        Pokemon charMother = new Pokemon(charmanderSpecies);
+        Pokemon charFather = new Pokemon(charmanderSpecies);
+        PokemonEgg progressEgg = new PokemonEgg(charmanderSpecies, charMother, charFather);
+        
+        System.out.println("New Charmander egg created!");
+        System.out.println("Egg cycles needed: " + progressEgg.eggCycles);
+        
+        // Simulate walking with the egg
+        int[] checkpoints = {0, (int)(progressEgg.eggCycles * 0.25), (int)(progressEgg.eggCycles * 0.5), 
+                            (int)(progressEgg.eggCycles * 0.75), progressEgg.eggCycles - 3, progressEgg.eggCycles};
+        
+        for (int checkpoint : checkpoints) {
+            progressEgg.currentCycles = checkpoint;
+            System.out.println("\nAfter " + checkpoint + " cycles:");
+            System.out.println("  " + progressEgg.getHatchStatusText());
+            if (progressEgg.shouldHatch()) {
+                System.out.println("  *** The egg hatches into " + progressEgg.name + "! ***");
+                System.out.println("  Gender: " + progressEgg.gender);
+                System.out.println("  Nature: " + progressEgg.nature);
+                System.out.println("  Ability: " + progressEgg.ability);
+                System.out.println("  Shiny: " + progressEgg.isShiny);
+            }
+        }
 
     }
 }
